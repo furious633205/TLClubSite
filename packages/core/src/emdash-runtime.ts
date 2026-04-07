@@ -34,6 +34,7 @@ import type {
 	PublicPageContext,
 	PageMetadataContribution,
 	PageFragmentContribution,
+	EditorStyleEntry,
 } from "./plugins/types.js";
 import type { FieldType } from "./schema/types.js";
 import { hashString } from "./utils/hash.js";
@@ -1216,21 +1217,7 @@ export class EmDashRuntime {
 					fieldTypes: string[];
 					elements?: Element[];
 				}>;
-				editorStyles?: Array<{
-					type: "button" | "dropdown";
-					label: string;
-					icon?: string;
-					scope?: "inline" | "block";
-					classes?: string;
-					nodes?: string[];
-					items?: Array<{
-						type?: "separator";
-						label?: string;
-						scope?: "inline" | "block";
-						classes?: string;
-						nodes?: string[];
-					}>;
-				}>;
+				editorStyles?: EditorStyleEntry[];
 			}
 		> = {};
 
