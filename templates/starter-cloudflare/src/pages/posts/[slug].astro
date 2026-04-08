@@ -1,9 +1,9 @@
 ---
-import { getEmDashEntry, getEntryTerms, getSeoMeta } from "emdash";
+import { getEmDashEntry, getEntryTerms, getSeoMeta, decodeSlug } from "emdash";
 import { Image, PortableText, WidgetArea } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 
-const { slug } = Astro.params;
+const slug = decodeSlug(Astro.params.slug);
 
 if (!slug) {
 	return Astro.redirect("/404");
